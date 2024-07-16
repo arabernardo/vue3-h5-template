@@ -3,6 +3,8 @@
 		{{ t('Login') }}
 
 		<button @click="commonStore.toggleLanguage">{{ t('Login') }}</button>
+
+		<div class="a">123123</div>
 	</div>
 </template>
 
@@ -18,5 +20,10 @@ const { t } = useI18n()
 .login-container {
 	width: 100%;
 	height: 100%;
+
+	.a {
+		margin: w(20);
+		font-size: w(14);
+	}
 }
 </style>
