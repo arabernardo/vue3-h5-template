@@ -1,10 +1,6 @@
 import { RouteMeta, RouteRecordRaw } from 'vue-router'
 import type { FunctionalComponent } from 'vue'
 
-import Home from '~icons/tabler/Home'
-
-import sampleModule from './modules/sample-module'
-
 export interface CustomRouteMeta extends RouteMeta {
 	title?: string
 	requiresAuth?: boolean
@@ -24,25 +20,32 @@ export const routes = {
 	path: '/',
 	name: 'main',
 	meta: {
-		requiresAuth: true
+		title: 'Main',
+		requiresAuth: false
 	},
 	redirect: {
-		name: 'dashboard'
+		name: 'auth'
 	},
-	component: () => import('@/layout/MainLayout.vue'),
+	component: () => import('@/App.vue'),
 	children: [
 		{
-			name: 'dashboard',
-			path: '/dashboard',
-			component: () => import('@/views/Dashboard.vue'),
+			name: 'auth',
+			path: '/auth',
+			component: () => import('@/views/auth/index.vue'),
 			meta: {
-				title: 'Dashboard',
-				icon: Home
+				title: 'Login',
+				requiresAuth: false
 			}
 		},
-
-		sampleModule
-
+		{
+			name: 'home',
+			path: '/home',
+			component: () => import('@/views/home/index.vue'),
+			meta: {
+				title: 'Home',
+				requiresAuth: true
+			}
+		}
 		/**
 		 * Add module routes here
 		 */

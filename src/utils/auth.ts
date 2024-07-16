@@ -1,7 +1,7 @@
 import Cookies from 'js-cookie'
 
-const tokenKey: string = 'ap-admin-access-token'
-const refreshTokenKey: string = 'ap-admin-refresh-token'
+const tokenKey: string = 'access-token'
+const refreshTokenKey: string = 'refresh-token'
 
 const getToken = () => Cookies.get(tokenKey)
 

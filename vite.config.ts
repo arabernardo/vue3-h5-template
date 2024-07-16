@@ -1,14 +1,8 @@
 import { defineConfig, loadEnv } from 'vite'
-
 import { fileURLToPath, URL } from 'node:url'
-
 import vue from '@vitejs/plugin-vue'
-import Icons from 'unplugin-icons/vite'
-import IconsResolver from 'unplugin-icons/resolver'
 import AutoImport from 'unplugin-auto-import/vite'
 import Components from 'unplugin-vue-components/vite'
-import { ElementPlusResolver } from 'unplugin-vue-components/resolvers'
-import { createStyleImportPlugin, VxeTableResolve } from 'vite-plugin-style-import'
 
 import UnoCSS from 'unocss/vite'
 import svgLoader from 'vite-svg-loader'
@@ -31,20 +25,9 @@ const autoImportPlugin = AutoImport({
 			'@/stores': ['useCommonStore'],
 			'@/lang': ['i18n'],
 			'vue-i18n': ['useI18n']
-		},
-		{
-			from: 'vxe-table/types/all',
-			imports: ['VxeGridProps', 'VxePagerEvents'],
-			type: true
 		}
 	],
-	resolvers: [
-		ElementPlusResolver({ importStyle: 'sass' }),
-		IconsResolver({
-			prefix: 'icon',
-			enabledCollections: ['ep', 'tabler']
-		})
-	],
+	resolvers: [],
 	dts: './types/auto-imports.d.ts',
 	eslintrc: {
 		filepath: './eslintrc/.eslintrc-auto-import.json',
@@ -72,9 +55,6 @@ export default defineConfig(({ mode }) => {
 					entryFileNames: 'js/[name]-[hash].js',
 					assetFileNames: 'assets/[ext]/[name]-[hash].[ext]',
 					manualChunks: {
-						'vxe-table': ['vxe-table'],
-						'vxe-table-plugin-element': ['vxe-table-plugin-element'],
-						'vxe-table-plugin-export-xlsx': ['vxe-table-plugin-export-xlsx'],
 						exceljs: ['exceljs']
 					}
 				}
@@ -92,34 +72,8 @@ export default defineConfig(({ mode }) => {
 				// allow auto import and register components used in markdown
 				include: [/\.vue$/, /\.vue\?vue/, /\.md$/, /\.ts$/],
 				deep: true,
-				resolvers: [
-					ElementPlusResolver({
-						importStyle: 'sass'
-					}),
-					IconsResolver({
-						prefix: 'icon',
-						enabledCollections: ['ep', 'tabler']
-					})
-				],
+				resolvers: [],
 				dts: './types/components.d.ts'
-			}),
-			Icons({
-				autoInstall: true,
-				compiler: 'vue3'
-			}),
-			createStyleImportPlugin({
-				resolves: [VxeTableResolve()],
-				libs: [
-					{
-						libraryName: 'element-plus',
-						esModule: true,
-						ensureStyleFile: true,
-						resolveStyle: (name) => {
-							name = name.replace('el-', '')
-							return `element-plus/theme-chalk/src/${name}.scss`
-						}
-					}
-				]
 			}),
 			vueSetupExtend({})
 		],
@@ -149,9 +103,7 @@ export default defineConfig(({ mode }) => {
 		},
 		css: {
 			preprocessorOptions: {
-				scss: {
-					additionalData: `@use "@/styles/element/index.scss" as *;`
-				}
+				scss: { additionalData: '@import "@/styles/mixin.scss";' }
 			}
 		}
 	}

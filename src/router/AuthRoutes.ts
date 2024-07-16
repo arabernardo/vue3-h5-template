@@ -12,12 +12,7 @@ const AuthRoutes = {
 		{
 			name: 'login',
 			path: '/auth/login',
-			component: () => import('@/views/auth/Login.vue')
-		},
-		{
-			path: '/404',
-			name: 'NotFound404',
-			component: () => import('@/components/ErrorPage/NotFound404.vue')
+			component: () => import('@/views/auth/index.vue')
 		}
 	]
 }

@@ -1,21 +1,13 @@
 import { createI18n } from 'vue-i18n'
-import elementEnLocale from 'element-plus/es/locale/lang/en'
-import elementZhLocale from 'element-plus/es/locale/lang/zh-cn'
-import vxeZhCN from 'vxe-table/lib/locale/lang/zh-CN'
-import vxeEnUS from 'vxe-table/lib/locale/lang/en-US'
 
 import enLocale from './en'
 import zhLocale from './zh-cn'
 export const messages = {
 	en: {
-		...enLocale,
-		...elementEnLocale,
-		...vxeEnUS
+		...enLocale
 	},
 	zhCn: {
-		...zhLocale,
-		...elementZhLocale,
-		...vxeZhCN
+		...zhLocale
 	}
 }
 

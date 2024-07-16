@@ -25,7 +25,7 @@
 			"~/*": ["./types/*"]
 		},
 		"allowJs": true,
-		"types": ["element-plus/global", "unplugin-icons/types/vue"]
+		"types": ["unplugin-icons/types/vue"]
 	},
 	"include": ["src", "types"],
 	"exclude": ["node_modules"]
