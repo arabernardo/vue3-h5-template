@@ -22,7 +22,7 @@ export default defineConfig({
 		presetWebFonts({
 			provider: 'google',
 			fonts: {
-				'Plus Jakarta Sans': 'Plus Jakarta Sans'
+				sans: 'Inter:400,500,600,700'
 			}
 		})
 	],

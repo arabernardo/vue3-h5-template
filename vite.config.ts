@@ -3,6 +3,9 @@ import { fileURLToPath, URL } from 'node:url'
 import vue from '@vitejs/plugin-vue'
 import AutoImport from 'unplugin-auto-import/vite'
 import Components from 'unplugin-vue-components/vite'
+import { VantResolver } from '@vant/auto-import-resolver'
+import Icons from 'unplugin-icons/vite'
+import IconsResolver from 'unplugin-icons/resolver'
 
 import UnoCSS from 'unocss/vite'
 import svgLoader from 'vite-svg-loader'
@@ -27,7 +30,7 @@ const autoImportPlugin = AutoImport({
 			'vue-i18n': ['useI18n']
 		}
 	],
-	resolvers: [],
+	resolvers: [VantResolver()],
 	dts: './types/auto-imports.d.ts',
 	eslintrc: {
 		filepath: './eslintrc/.eslintrc-auto-import.json',
@@ -53,10 +56,7 @@ export default defineConfig(({ mode }) => {
 				output: {
 					chunkFileNames: 'js/[name]-[hash].js',
 					entryFileNames: 'js/[name]-[hash].js',
-					assetFileNames: 'assets/[ext]/[name]-[hash].[ext]',
-					manualChunks: {
-						exceljs: ['exceljs']
-					}
+					assetFileNames: 'assets/[ext]/[name]-[hash].[ext]'
 				}
 			}
 		},
@@ -72,9 +72,16 @@ export default defineConfig(({ mode }) => {
 				// allow auto import and register components used in markdown
 				include: [/\.vue$/, /\.vue\?vue/, /\.md$/, /\.ts$/],
 				deep: true,
-				resolvers: [],
+				resolvers: [
+					VantResolver(),
+					IconsResolver({
+						prefix: 'icon',
+						enabledCollections: ['ep', 'tabler', 'material-symbols']
+					})
+				],
 				dts: './types/components.d.ts'
 			}),
+			Icons({ compiler: 'vue3', autoInstall: false }),
 			vueSetupExtend({})
 		],
 		server: {

@@ -1,6 +1,6 @@
 import { App } from 'vue'
 
-export default function registerGlobalComponents(app: App<Element>): void {
+export default function registerGlobalComponents(_app: App<Element>): void {
 	/**
 	 * Global components 全局组件
 	 *

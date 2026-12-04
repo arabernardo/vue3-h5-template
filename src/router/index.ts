@@ -9,7 +9,7 @@ export const router = createRouter({
 		{
 			path: '/:pathMatch(.*)*',
 			redirect: {
-				name: 'layout'
+				name: 'home'
 			}
 		},
 		Routes
