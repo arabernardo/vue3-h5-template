@@ -17,7 +17,7 @@ export const useUserStore = defineStore('user', {
 				*/
 
 				this.user = {
-					name: 'Chris',
+					name: 'Arianna Maouna Bernardo',
 					token: '1234567'
 				}
 
@@ -32,7 +32,7 @@ export const useUserStore = defineStore('user', {
 
 				deleteItem('user')
 
-				router.push({ name: 'login', replace: true })
+				router.push({ name: 'home', replace: true })
 			} catch (e) {
 				console.log(e)
 			}

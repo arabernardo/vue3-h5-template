@@ -2,6 +2,7 @@
 	"name": "frontend_h5_template",
 	"private": true,
 	"version": "1.0.0",
+	"author": "Arianna Maouna Bernardo <ariannamaounab@gmail.com>",
 	"type": "module",
 	"scripts": {
 		"dev": "vite --host --mode dev",
