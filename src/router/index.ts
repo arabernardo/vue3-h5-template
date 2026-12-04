@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import Routes from './Routes.ts'
+import { useUserStore } from '@/stores'
 
 const DEFAULT_TITLE = import.meta.env.VITE_TITLE || 'Marketing System'
 
@@ -22,11 +23,22 @@ export const router = createRouter({
  *
  **/
 
-router.beforeEach(async (to, _from, next) => {
+router.beforeEach((to) => {
 	// set page title
 	document.title = to.meta.title ? [to.meta.title, DEFAULT_TITLE].join(' | ') : DEFAULT_TITLE
+
+	const userStore = useUserStore()
+
 	// redirect to login page if not logged in and trying to access a restricted page
-	next()
+	if (to.meta.requiresAuth && !userStore.isLoggedIn) {
+		userStore.returnUrl = to.fullPath
+		return { name: 'login' }
+	}
+
+	// logged-in users don't need the login page
+	if (to.name === 'login' && userStore.isLoggedIn) {
+		return { name: 'home' }
+	}
 })
 
 export default router

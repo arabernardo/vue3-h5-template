@@ -2,17 +2,31 @@
 	<div class="home">
 		<van-nav-bar title="Home">
 			<template #left>
-				<img :src="logo" alt="Logo" class="h-6" />
+				<van-image :src="logo" alt="Logo" height="24" fit="contain" />
 			</template>
 			<template #right>
-				<van-image :src="avatar" round width="32" height="32" fit="cover" />
+				<van-image
+					:src="avatar"
+					round
+					width="32"
+					height="32"
+					fit="cover"
+					@click="showUserMenu = true" />
 			</template>
 		</van-nav-bar>
+
+		<van-action-sheet
+			v-model:show="showUserMenu"
+			:description="userStore.user?.name"
+			:actions="[{ name: t('Logout'), color: 'var(--van-danger-color)' }]"
+			:cancel-text="t('Cancel')"
+			close-on-click-action
+			@select="onLogout" />
 
 		<!-- Greeting -->
 		<div class="px-4 pb-2 pt-5">
 			<p class="text-sm text-gray-500">{{ today }}</p>
-			<h1 class="mt-1 text-2xl font-bold">{{ greeting }} 👋</h1>
+			<h1 class="mt-1 text-2xl font-bold">{{ greeting }}, {{ userStore.user?.name }} 👋</h1>
 		</div>
 
 		<!-- Banner -->
@@ -68,6 +82,7 @@
 </template>
 
 <script lang="ts" setup name="home">
+import { useUserStore } from '@/stores'
 import logo from '@/assets/logo/digiplus-logo.svg?url'
 import avatar from '@/assets/logo/default-avatar.gif'
 import IconApps from '~icons/tabler/apps'
@@ -86,6 +101,16 @@ import IconMessages from '~icons/material-symbols/chat-outline-rounded'
 import IconMessagesActive from '~icons/material-symbols/chat-rounded'
 import IconMe from '~icons/material-symbols/person-outline-rounded'
 import IconMeActive from '~icons/material-symbols/person-rounded'
+
+const { t } = useI18n()
+const userStore = useUserStore()
+const showUserMenu = ref(false)
+
+const onLogout = () => {
+	showConfirmDialog({ message: t('Are you sure you want to log out?') })
+		.then(() => userStore.logout())
+		.catch(() => {}) // cancelled
+}
 
 const activeTab = ref(0)
 

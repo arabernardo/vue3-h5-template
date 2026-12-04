@@ -26,15 +26,23 @@ export const routes = {
 	redirect: {
 		name: 'home'
 	},
-	component: () => import('@/App.vue'),
 	children: [
+		{
+			name: 'login',
+			path: '/login',
+			component: () => import('@/views/login/index.vue'),
+			meta: {
+				title: 'Login',
+				requiresAuth: false
+			}
+		},
 		{
 			name: 'home',
 			path: '/home',
 			component: () => import('@/views/home/index.vue'),
 			meta: {
 				title: 'Home',
-				requiresAuth: false
+				requiresAuth: true
 			}
 		}
 		/**

@@ -13,8 +13,8 @@ export const messages = {
 
 export const i18n = createI18n({
 	legacy: false, // set to `true` if you want to use Vue 2 i18n features
-	locale: getItem('language') || 'zhCn',
-	fallbackLocal: 'en',
+	locale: getItem('language') || 'en',
+	fallbackLocale: 'en',
 	globalInjection: true,
 	messages
 })

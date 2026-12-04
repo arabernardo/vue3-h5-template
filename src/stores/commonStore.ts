@@ -3,7 +3,7 @@
 export const useCommonStore = defineStore('common', {
 	state: () => ({
 		// theme: useToggle(false),
-		language: getItem('language') || 'zhCn',
+		language: getItem('language') || 'en',
 		messageConfig: {
 			max: 3
 		}

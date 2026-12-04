@@ -1,6 +1,7 @@
 import { useUserStore } from '@/stores'
 import axios, { type AxiosInstance, type AxiosError, type InternalAxiosRequestConfig } from 'axios'
 import NProgress from 'nprogress'
+import 'nprogress/nprogress.css'
 
 const request: AxiosInstance = axios.create({
 	/**
@@ -15,41 +16,43 @@ NProgress.configure({
 	showSpinner: false
 })
 
+const DEFAULT_ERROR = 'Something went wrong. Please try again'
+
 request.interceptors.request.use(
-	(request: InternalAxiosRequestConfig) => {
+	(config: InternalAxiosRequestConfig) => {
 		NProgress.start()
-		const token: string | null = getItem('access_token')
 
-		const {
-			headers: { isToken }
-		} = request
+		const user = useUserStore().user
 
-		if (token && isToken !== false) {
-			request.headers['Authorization'] = 'Bearer ' + token
+		// The token is saved on the user object at login (see userStore)
+		if (user?.token && config.headers.isToken !== false) {
+			config.headers.Authorization = `Bearer ${user.token}`
 		}
 
-		const userStore = useUserStore()
-		request.data['productId'] = userStore.user.productId
+		// Attach productId to request bodies only (GET requests have no body)
+		if (user?.productId && config.data && typeof config.data === 'object') {
+			config.data.productId = user.productId
+		}
 
-		return request
+		return config
 	},
 	(error: AxiosError) => {
+		NProgress.done()
 		return Promise.reject(error)
 	}
 )
 
 request.interceptors.response.use(
-	(response) => response.data,
-	(error) => {
-		console.log(error)
+	(response) => {
+		NProgress.done()
+		return response.data
+	},
+	(error: AxiosError<{ message?: string }>) => {
+		NProgress.done()
+		console.error(error)
 
-		const {
-			response: {
-				data: { message }
-			}
-		} = error
-
-		return Promise.reject(message || 'Something went wrong. Please try again')
+		// error.response is undefined for network errors and timeouts
+		return Promise.reject(error.response?.data?.message || error.message || DEFAULT_ERROR)
 	}
 )
 
